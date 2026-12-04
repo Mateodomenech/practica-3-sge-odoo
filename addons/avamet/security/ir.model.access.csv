@@ -1,0 +1,2 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_avamet_registro_user,access.avamet.registro.user,model_avamet_registro,base.group_user,1,1,1,1

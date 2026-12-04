@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="action_avamet_registros" model="ir.actions.act_window">
+        <field name="name">Registros meteorológicos</field>
+        <field name="res_model">avamet.registro</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem
+        id="menu_avamet_root"
+        name="AVAMET"
+        sequence="10"
+    />
+
+    <menuitem
+        id="menu_avamet_registros"
+        name="Registros"
+        parent="menu_avamet_root"
+        action="action_avamet_registros"
+        sequence="10"
+    />
+
+</odoo>

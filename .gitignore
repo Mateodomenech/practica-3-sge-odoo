@@ -1,0 +1,9 @@
+# Datos de PostgreSQL
+postgresql/
+
+# Sesiones de Odoo
+sessions/
+
+# Archivos temporales
+*.log
+__pycache__/

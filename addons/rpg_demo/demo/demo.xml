@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <!-- Classe del personatge -->
+    <record id="classe_guerrer" model="rpg.classe">
+        <field name="name">Guerrer</field>
+        <field name="descripcio">Especialista en combat cos a cos.</field>
+    </record>
+
+    <!-- Personatge principal -->
+    <record id="heroi_arthur" model="rpg.heroi">
+        <field name="name">Arthur</field>
+        <field name="image"
+               type="base64"
+               file="rpg_demo/static/src/img/heroi.png"/>
+        <field name="data_creacio"
+               eval="(datetime.now() - relativedelta(days=30)).strftime('%Y-%m-%d')"/>
+        <field name="classe_id" ref="rpg_demo.classe_guerrer"/>
+        <field name="habilitat_ids" eval="[
+            (0, 0, {
+                'name': 'Espasa',
+                'descripcio': 'Atac amb espasa.'
+            }),
+            (0, 0, {
+                'name': 'Defensa',
+                'descripcio': 'Protecció davant dels enemics.'
+            })
+        ]"/>
+    </record>
+
+    <!-- Avaluadors -->
+    <record id="avaluador_image" model="rpg.avaluador">
+        <field name="nom_model">rpg.heroi</field>
+        <field name="ext_id">rpg_demo.heroi_arthur</field>
+        <field name="requisit">img</field>
+    </record>
+
+    <record id="avaluador_referencia" model="rpg.avaluador">
+        <field name="nom_model">rpg.heroi</field>
+        <field name="ext_id">rpg_demo.heroi_arthur</field>
+        <field name="requisit">ref</field>
+    </record>
+
+    <record id="avaluador_data" model="rpg.avaluador">
+        <field name="nom_model">rpg.heroi</field>
+        <field name="ext_id">rpg_demo.heroi_arthur</field>
+        <field name="requisit">dat</field>
+    </record>
+
+    <record id="avaluador_many2many" model="rpg.avaluador">
+        <field name="nom_model">rpg.heroi</field>
+        <field name="ext_id">rpg_demo.heroi_arthur</field>
+        <field name="requisit">m2m</field>
+    </record>
+
+</odoo>

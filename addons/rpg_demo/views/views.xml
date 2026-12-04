@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- PERSONAJES: LISTA -->
+    <record id="view_rpg_personatge_list" model="ir.ui.view">
+        <field name="name">rpg.personatge.list</field>
+        <field name="model">rpg.personatge</field>
+        <field name="arch" type="xml">
+            <list default_order="nivell desc" decoration-danger="vida &lt; 30"
+                  decoration-success="state == 'actiu'">
+                <field name="name"/>
+                <field name="classe_id"/>
+                <field name="nivell"/>
+                <field name="vida"/>
+                <field name="experiencia"/>
+                <field name="state"/>
+                <field name="llegendari"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- PERSONAJES: FORMULARIO -->
+    <record id="view_rpg_personatge_form" model="ir.ui.view">
+        <field name="name">rpg.personatge.form</field>
+        <field name="model">rpg.personatge</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="pendent,actiu,bloquejat"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Llegendari"
+                            bg_color="bg-warning"
+                            invisible="not llegendari"/>
+
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name"
+                                   readonly="state == 'bloquejat'"/>
+                        </h1>
+                    </div>
+
+                    <group>
+                        <group>
+                            <field name="image" widget="image"
+                                   options="{'size': [128, 128]}"/>
+                            <field name="classe_id"/>
+                            <field name="nivell"/>
+                        </group>
+                        <group>
+                            <field name="vida"/>
+                            <field name="mana"
+                                   invisible="classe_id.name != 'Mage'"/>
+                            <field name="experiencia"/>
+                            <field name="llegendari"/>
+                            <field name="missio_id"
+                                   domain="[('state', '=', 'activa')]"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Data">
+                            <group>
+                                <field name="name"/>
+                                <field name="classe_id"/>
+                                <field name="nivell"/>
+                            </group>
+                        </page>
+
+                        <page string="Skills">
+                            <group>
+                                <field name="habilitat_ids">
+                                    <list editable="bottom">
+                                        <field name="name"/>
+                                        <field name="descripcio"/>
+                                    </list>
+                                </field>
+                            </group>
+                            <group>
+                                <field name="habilitat_tag_ids"
+                                       widget="many2many_tags">
+                                    <list>
+                                        <field name="name"/>
+                                        <field name="descripcio"/>
+                                    </list>
+                                </field>
+                            </group>
+                        </page>
+
+                        <page string="History">
+                            <group>
+                                <field name="missio_ids">
+                                    <list>
+                                        <field name="name"/>
+                                        <field name="state"/>
+                                        <field name="progres"
+                                               widget="progressbar"/>
+                                    </list>
+                                </field>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- PERSONAJES: BUSQUEDA Y AGRUPACION -->
+    <record id="view_rpg_personatge_search" model="ir.ui.view">
+        <field name="name">rpg.personatge.search</field>
+        <field name="model">rpg.personatge</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="classe_id"/>
+                <filter name="group_by_classe_id"
+                        string="Classe"
+                        context="{'group_by': 'classe_id'}"/>
+            </search>
+        </field>
+    </record>
+
+    <!-- CLASES: LISTA EDITABLE -->
+    <record id="view_rpg_classe_list" model="ir.ui.view">
+        <field name="name">rpg.classe.list</field>
+        <field name="model">rpg.classe</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="name"/>
+                <field name="descripcio"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- CLASES: FORMULARIO -->
+    <record id="view_rpg_classe_form" model="ir.ui.view">
+        <field name="name">rpg.classe.form</field>
+        <field name="model">rpg.classe</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="descripcio"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- MISIONES: LISTA -->
+    <record id="view_rpg_missio_list" model="ir.ui.view">
+        <field name="name">rpg.missio.list</field>
+        <field name="model">rpg.missio</field>
+        <field name="arch" type="xml">
+            <list decoration-success="state == 'completada'"
+                  decoration-danger="state == 'cancel·lada'">
+                <field name="name"/>
+                <field name="progres" widget="progressbar"/>
+                <field name="state"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- MISIONES: FORMULARIO -->
+    <record id="view_rpg_missio_form" model="ir.ui.view">
+        <field name="name">rpg.missio.form</field>
+        <field name="model">rpg.missio</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="activa,completada,cancel·lada"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="progres" widget="progressbar"/>
+                        <field name="descripcio"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- HABILIDADES: LISTA -->
+    <record id="view_rpg_habilitat_list" model="ir.ui.view">
+        <field name="name">rpg.habilitat.list</field>
+        <field name="model">rpg.habilitat</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="personatge_id"/>
+                <field name="descripcio"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- HABILIDADES: FORMULARIO -->
+    <record id="view_rpg_habilitat_form" model="ir.ui.view">
+        <field name="name">rpg.habilitat.form</field>
+        <field name="model">rpg.habilitat</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="personatge_id"/>
+                        <field name="descripcio"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- HEROIS ANTERIORS -->
+    <record id="view_rpg_heroi_list" model="ir.ui.view">
+        <field name="name">rpg.heroi.list</field>
+        <field name="model">rpg.heroi</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="classe_id"/>
+                <field name="data_creacio"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_rpg_heroi_form" model="ir.ui.view">
+        <field name="name">rpg.heroi.form</field>
+        <field name="model">rpg.heroi</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="image" widget="image"/>
+                        <field name="data_creacio"/>
+                        <field name="classe_id"/>
+                        <field name="habilitat_ids"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- AVALUADORS ANTERIORS -->
+    <record id="view_rpg_avaluador_list" model="ir.ui.view">
+        <field name="name">rpg.avaluador.list</field>
+        <field name="model">rpg.avaluador</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="nom_model"/>
+                <field name="ext_id"/>
+                <field name="requisit"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ACCIONS -->
+    <record id="action_rpg_personatge" model="ir.actions.act_window">
+        <field name="name">Personatges</field>
+        <field name="res_model">rpg.personatge</field>
+        <field name="view_mode">list,form</field>
+        <field name="search_view_id" ref="view_rpg_personatge_search"/>
+        <field name="context">{'search_default_group_by_classe_id': 1}</field>
+    </record>
+
+    <record id="action_rpg_classe" model="ir.actions.act_window">
+        <field name="name">Classes</field>
+        <field name="res_model">rpg.classe</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_rpg_missio" model="ir.actions.act_window">
+        <field name="name">Missions</field>
+        <field name="res_model">rpg.missio</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_rpg_habilitat" model="ir.actions.act_window">
+        <field name="name">Habilitats</field>
+        <field name="res_model">rpg.habilitat</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_rpg_heroi" model="ir.actions.act_window">
+        <field name="name">Herois</field>
+        <field name="res_model">rpg.heroi</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_rpg_avaluador" model="ir.actions.act_window">
+        <field name="name">Avaluadors</field>
+        <field name="res_model">rpg.avaluador</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <!-- MENUS -->
+    <menuitem id="menu_rpg_root" name="RPG" sequence="10"/>
+
+    <menuitem id="menu_rpg_personatge" name="Personatges"
+              parent="menu_rpg_root" action="action_rpg_personatge"
+              sequence="10"/>
+    <menuitem id="menu_rpg_classe" name="Classes"
+              parent="menu_rpg_root" action="action_rpg_classe"
+              sequence="20"/>
+    <menuitem id="menu_rpg_missio" name="Missions"
+              parent="menu_rpg_root" action="action_rpg_missio"
+              sequence="30"/>
+    <menuitem id="menu_rpg_habilitat" name="Habilitats"
+              parent="menu_rpg_root" action="action_rpg_habilitat"
+              sequence="40"/>
+    <menuitem id="menu_rpg_heroi" name="Herois"
+              parent="menu_rpg_root" action="action_rpg_heroi"
+              sequence="50"/>
+    <menuitem id="menu_rpg_avaluador" name="Avaluadors"
+              parent="menu_rpg_root" action="action_rpg_avaluador"
+              sequence="60"/>
+
+</odoo>
